@@ -4,7 +4,6 @@ import os
 import tempfile
 from typing import Annotated, Any, Dict, Optional, TypedDict
 
-from dotenv import load_dotenv
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.tools import DuckDuckGoSearchRun
@@ -16,13 +15,17 @@ from langgraph.graph import START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 import requests
+from dotenv import load_dotenv
 
 load_dotenv()
 
 # -------------------
 # 1. LLM + Embeddings
 # -------------------
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(
+    model="gpt-4o-mini",
+    api_key=os.getenv("OPENAI_API_KEY"),
+    )
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 # -------------------
